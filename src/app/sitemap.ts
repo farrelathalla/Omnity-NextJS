@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { products } from "@/content/products";
 import { services } from "@/content/services";
 import { works } from "@/content/works";
+import { getPublishedHtmlWorks } from "@/lib/html-works";
 import { getPublishedPosts } from "@/lib/posts";
 import { siteUrl } from "@/lib/site";
 
@@ -21,6 +22,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("[sitemap] posts unavailable:", err instanceof Error ? err.message : err);
   }
 
+  const uploaded: MetadataRoute.Sitemap = (await getPublishedHtmlWorks()).map((w) => ({
+    url: `${siteUrl}/karya/${w.slug}`,
+    lastModified: w.updatedAt,
+    priority: 0.7,
+  }));
+
   const now = new Date();
   const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: `${siteUrl}${path}`,
@@ -35,6 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/layanan", 0.9),
     ...services.map((s) => entry(`/layanan/${s.slug}`, 0.8)),
     entry("/karya", 0.8),
+    ...uploaded,
     ...works.map((w) => entry(`/karya/${w.slug}`, 0.7)),
     entry("/blog", 0.6),
     ...blog,

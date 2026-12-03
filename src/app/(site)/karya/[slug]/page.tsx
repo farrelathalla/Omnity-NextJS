@@ -11,11 +11,15 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Em, Section } from "@/components/ui/section";
 import { DemoStage } from "@/components/work/demo-stage";
+import { HtmlWorkPage } from "@/components/work/html-work-page";
 import { ScrollPreview } from "@/components/work/scroll-preview";
 import { workBySlug, workCover, works } from "@/content/works";
+import { getPublishedHtmlWorkBySlug } from "@/lib/html-works";
 import { siteUrl } from "@/lib/site";
 
-export const dynamicParams = false;
+// Hand-made works are prerendered; uploads (Admin > Karya) render on demand and are
+// cached for a minute (saving in the admin revalidates immediately).
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return works.map((w) => ({ slug: w.slug }));
@@ -24,7 +28,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/karya/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const w = workBySlug(slug);
-  if (!w) return {};
+  if (!w) {
+    const h = await getPublishedHtmlWorkBySlug(slug);
+    if (!h) return {};
+    return {
+      title: h.name,
+      description: h.summary,
+      alternates: { canonical: `/karya/${h.slug}` },
+      openGraph: {
+        title: `${h.name} | Karya Omnity`,
+        description: h.summary,
+        ...(h.coverPath ? { images: [{ url: `/uploads/${h.coverPath}` }] } : {}),
+      },
+    };
+  }
   const cover = workCover(w);
   return {
     title: w.name,
@@ -41,7 +58,11 @@ export async function generateMetadata({ params }: PageProps<"/karya/[slug]">): 
 export default async function WorkPage({ params }: PageProps<"/karya/[slug]">) {
   const { slug } = await params;
   const w = workBySlug(slug);
-  if (!w) notFound();
+  if (!w) {
+    const h = await getPublishedHtmlWorkBySlug(slug);
+    if (!h) notFound();
+    return <HtmlWorkPage work={h} />;
+  }
 
   // Demo screenshots only feed cards and the marquee; the page shows the demo itself.
   const desktop = w.demo ? [] : w.shots.filter((s) => s.kind === "desktop");

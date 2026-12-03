@@ -441,6 +441,39 @@ export const workTypes: WorkType[] = ["Website", "Platform & web app", "Aplikasi
 /** First desktop shot, used for cards and Open Graph. */
 export const workCover = (w: Work) => w.shots.find((s) => s.kind === "desktop") ?? w.shots[0];
 
+/**
+ * What a card on /karya needs. Built from a hand-made `Work` here, or from an
+ * HTML upload (Admin > Karya) in src/lib/html-works.ts.
+ */
+export type WorkCard = {
+  slug: string;
+  name: string;
+  category: string;
+  type: string;
+  year?: string;
+  summary: string;
+  badge: "demo" | "live" | "html" | null;
+  /** image for the card; null shows `preview` as a live, scaled-down page */
+  cover: { src: string; width: number; height: number; alt: string } | null;
+  preview?: string;
+  cta: string;
+};
+
+export function workCard(w: Work): WorkCard {
+  const c = workCover(w);
+  return {
+    slug: w.slug,
+    name: w.name,
+    category: w.category,
+    type: w.type,
+    year: w.year,
+    summary: w.summary,
+    badge: w.demo ? "demo" : w.url ? "live" : null,
+    cover: { src: c.src, width: c.width, height: c.height, alt: `${w.name}: ${c.caption}` },
+    cta: w.demo ? "Coba pratinjaunya" : "Lihat sorotan",
+  };
+}
+
 /** Round-robin across sites so neighbouring tiles differ, split into two marquee rows. */
 export function marqueeRows() {
   const queues = works.map((w) =>

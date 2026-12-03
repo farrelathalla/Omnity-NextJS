@@ -4,7 +4,8 @@ import { PageHero } from "@/components/page-hero";
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Em } from "@/components/ui/section";
 import { WorkGrid } from "@/components/work-grid";
-import { works, workTypes } from "@/content/works";
+import { workCard, works, workTypes } from "@/content/works";
+import { getPublishedHtmlWorks, htmlWorkCard } from "@/lib/html-works";
 
 export const metadata: Metadata = {
   title: "Karya",
@@ -13,7 +14,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/karya" },
 };
 
-export default function WorksPage() {
+// Rendered on demand and cached for a minute; Admin > Karya revalidates it on every change.
+export const revalidate = 60;
+
+export default async function WorksPage() {
+  // Uploaded works (newest first) above the hand-made ones.
+  const uploaded = (await getPublishedHtmlWorks()).map(htmlWorkCard);
+  const cards = [...uploaded, ...works.map(workCard)];
   return (
     <>
       <PageHero
@@ -33,7 +40,7 @@ export default function WorksPage() {
       />
       <section className="pb-24">
         <Container>
-          <WorkGrid works={works} types={workTypes} />
+          <WorkGrid works={cards} types={workTypes} />
         </Container>
       </section>
       <CtaBand />

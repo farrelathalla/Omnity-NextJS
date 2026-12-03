@@ -43,6 +43,13 @@
       "when": 1793897500912,
       "tag": "0005_next_mysterio",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1796284236837,
+      "tag": "0006_html_works",
+      "breakpoints": true
     }
   ]
 }

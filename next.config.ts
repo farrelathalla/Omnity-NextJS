@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
     // Shared hosting exposes dozens of cores but little memory: Next's default (one
     // prerender worker per core, 55 on Hostinger) is killed with SIGABRT. Keep it small.
     cpus: Number(process.env.BUILD_CPUS) || 2,
+    // Admin > Karya uploads an HTML page (max 10 MB) plus a cover image (max 8 MB).
+    serverActions: { bodySizeLimit: "20mb" },
+    // /admin/* goes through the proxy, which buffers request bodies up to this size.
+    proxyClientMaxBodySize: "20mb",
   },
   images: {
     // WebP only: AVIF encoding on first request is slow and CPU-heavy on shared hosting.

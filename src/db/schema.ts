@@ -237,6 +237,42 @@ export const notifications = mysqlTable(
   (t) => [index("notifications_user_idx").on(t.userId, t.readAt)],
 );
 
+/**
+ * Portfolio entries uploaded by admins as a single HTML file (Admin > Karya). They are
+ * listed on /karya next to the hand-made entries in src/content/works.ts. The HTML is
+ * stored under UPLOAD_DIR/private/karya and only served by /karya-html/<id>, inside a
+ * CSP sandbox (opaque origin), so a page's scripts can never act on omnity.co.id.
+ */
+export const htmlWorks = mysqlTable(
+  "html_works",
+  {
+    /** random public id, also used in /karya-html/<id> */
+    id: varchar("id", { length: 16 }).primaryKey(),
+    slug: varchar("slug", { length: 120 }).notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    /** industry, shown as a badge */
+    category: varchar("category", { length: 80 }).notNull(),
+    /** one of workTypes in src/content/works.ts (drives the filter on /karya) */
+    type: varchar("type", { length: 40 }).notNull(),
+    year: varchar("year", { length: 8 }),
+    summary: varchar("summary", { length: 600 }).notNull(),
+    /** optional live link */
+    url: varchar("url", { length: 400 }),
+    /** path relative to UPLOAD_DIR (private/karya/...html) */
+    htmlPath: varchar("html_path", { length: 255 }).notNull(),
+    htmlSize: int("html_size").notNull().default(0),
+    originalName: varchar("original_name", { length: 160 }),
+    /** optional cover image (public upload, webp); without one the card shows a live thumbnail */
+    coverPath: varchar("cover_path", { length: 255 }),
+    status: varchar("status", { length: 12 }).notNull().default("draft"), // draft | published
+    createdBy: int("created_by"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+  },
+  (t) => [uniqueIndex("html_works_slug_uq").on(t.slug), index("html_works_status_idx").on(t.status, t.createdAt)],
+);
+
+export type HtmlWork = typeof htmlWorks.$inferSelect;
 export type Mockup = typeof mockups.$inferSelect;
 export type Quote = typeof quotes.$inferSelect;
 export type Notification = typeof notifications.$inferSelect;

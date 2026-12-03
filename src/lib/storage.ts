@@ -130,3 +130,30 @@ export async function savePdf(opts: {
   });
   return { id, path: rel, url: `/api/files/${id}` };
 }
+
+export const MAX_HTML_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Stores an uploaded portfolio page (Admin > Karya) privately. It is served only by
+ * /karya-html/<id> under a CSP sandbox, never from /uploads. Returns the relative path.
+ */
+export async function saveHtml(opts: { buffer: Buffer; originalName: string }) {
+  const name = opts.originalName.toLowerCase();
+  if (!name.endsWith(".html") && !name.endsWith(".htm")) {
+    throw new UploadError("File harus berekstensi .html atau .htm.");
+  }
+  if (opts.buffer.length === 0) throw new UploadError("File HTML kosong.");
+  if (opts.buffer.length > MAX_HTML_BYTES) throw new UploadError("Ukuran file HTML maksimal 10 MB.");
+  // A text file has no NUL bytes; this rejects images or archives renamed to .html.
+  if (opts.buffer.subarray(0, 8192).includes(0)) throw new UploadError("File bukan HTML yang valid.");
+  const head = opts.buffer.subarray(0, 64 * 1024).toString("utf8");
+  if (!/<(!doctype\s+html|html|head|body|main|div|section|style|script)\b/i.test(head)) {
+    throw new UploadError("Isi file tidak terlihat seperti halaman HTML.");
+  }
+
+  const rel = `private/karya/${randomBytes(12).toString("hex")}.html`;
+  const abs = path.join(uploadRoot(), rel);
+  await mkdir(path.dirname(abs), { recursive: true });
+  await writeFile(abs, opts.buffer);
+  return { path: rel, size: opts.buffer.length };
+}
