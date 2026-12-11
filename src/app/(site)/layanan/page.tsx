@@ -12,7 +12,7 @@ import { services } from "@/content/services";
 export const metadata: Metadata = {
   title: "Layanan",
   description:
-    "Konsultasi IT, audit IT dan keamanan, solutioning, software development dan integrasi, managed IT, network, serta pembuatan website.",
+    "Konsultasi IT, audit IT dan keamanan, solutioning, brand & creative solutions, software development dan integrasi, managed IT, network, serta pembuatan website.",
   alternates: { canonical: "/layanan" },
 };
 

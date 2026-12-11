@@ -9,7 +9,7 @@ import { services } from "@/content/services";
 const featured = services.filter((s) => s.highlight);
 const rest = services.filter((s) => !s.highlight);
 
-/** H4: services as a bento grid, consulting / audit / solutioning first. */
+/** H4: services as a bento grid, consulting / audit / solutioning / brand & creative first. */
 export function ServicesSection() {
   return (
     <Section id="layanan" className="border-y border-line bg-sand/60">
@@ -32,7 +32,7 @@ export function ServicesSection() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((s, i) => (
             <Reveal key={s.slug} delay={i * 80}>
               <Card interactive className="flex h-full flex-col p-7">

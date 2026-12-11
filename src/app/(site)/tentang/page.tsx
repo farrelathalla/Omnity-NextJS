@@ -26,7 +26,7 @@ const pillars = [
   {
     icon: "compass" as const,
     title: "Layanan",
-    text: "Konsultasi IT, audit dan keamanan, solutioning, software development, managed IT, dan network.",
+    text: "Konsultasi IT, audit dan keamanan, solutioning, brand & creative, software development, managed IT, dan network.",
     href: "/layanan",
   },
   {

@@ -9,7 +9,7 @@ export type Service = {
   /** Three things the client gets. */
   points: string[];
   icon: IconName;
-  /** Services Farrel showcases first (client request): consulting, audit, solutioning. */
+  /** Services Farrel showcases first (client request): consulting, audit, solutioning, brand & creative. */
   highlight?: boolean;
 };
 
@@ -42,6 +42,22 @@ export const services: Service[] = [
       "Dari masalah bisnis sampai rancangan solusi end-to-end: proses, sistem, integrasi, dan rencana implementasi dalam satu paket yang utuh.",
     points: ["Rancangan solusi end-to-end", "Prototipe dan proof of concept", "Rencana implementasi bertahap"],
     icon: "puzzle",
+    highlight: true,
+  },
+  {
+    slug: "brand-creative",
+    name: "Brand & Creative Solutions",
+    short: "Identitas brand, desain visual, konten, dan media sosial.",
+    blurb:
+      "Membangun brand yang konsisten dan mudah dikenali: dari strategi dan identitas, desain visual, produksi grafis dan video, hingga pengembangan konten digital dan media sosial.",
+    points: [
+      "Brand Identity & Strategy",
+      "Visual Design & Development",
+      "Graphic & Video Production",
+      "AI Creative Development",
+      "Digital & Social Media Development",
+    ],
+    icon: "brush",
     highlight: true,
   },
   {

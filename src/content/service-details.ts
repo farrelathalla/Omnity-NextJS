@@ -62,6 +62,22 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       consultFaq,
     ],
   },
+  "brand-creative": {
+    intro:
+      "Brand yang kuat membuat bisnis Anda mudah dikenali dan diingat. Kami membantu dari strategi dan identitas brand, desain visual, produksi grafis dan video, pemanfaatan AI untuk materi kreatif, sampai pengembangan konten digital dan media sosial.",
+    forWho: ["Bisnis baru yang butuh identitas brand dari awal", "Perusahaan yang ingin menyegarkan tampilan dan pesan brand-nya", "Tim marketing yang butuh produksi konten rutin untuk kanal digital"],
+    deliverables: ["Brand Identity & Strategy", "Visual Design & Development", "Graphic & Video Production", "AI Creative Development", "Digital & Social Media Development"],
+    process: [
+      { title: "Discovery", text: "Memahami bisnis, audiens, pesaing, dan tujuan brand Anda." },
+      { title: "Strategi & konsep", text: "Merumuskan positioning, pesan, dan arah kreatif." },
+      { title: "Desain & produksi", text: "Membuat identitas visual, materi grafis, video, dan konten." },
+      { title: "Peluncuran & pengembangan", text: "Menerapkan brand di kanal digital dan media sosial, lalu terus mengembangkannya." },
+    ],
+    faqs: [
+      { q: "Apakah bisa memesan satu layanan saja, misalnya desain logo atau video?", a: "Bisa. Setiap layanan dapat diambil terpisah atau digabung sesuai kebutuhan." },
+      consultFaq,
+    ],
+  },
   "software-dev-integrasi": {
     intro:
       "Aplikasi web, mobile, dan sistem enterprise yang dibangun sesuai kebutuhan, serta integrasi dengan sistem yang sudah Anda pakai, dari pembayaran sampai HR dan inventori.",
